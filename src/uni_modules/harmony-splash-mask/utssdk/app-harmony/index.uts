@@ -1,0 +1,42 @@
+/**
+ * harmony-splash-mask
+ * 鸿蒙端：首屏就绪时通过 AppStorage 置关闭信号，驱动 native-integration 的遮罩页淡出销毁。
+ *
+ * 键位 'harmonySplashClose' 必须与 native-integration/SplashWindowPage.ets 的 @StorageProp 逐字一致。
+ * 非鸿蒙端不编译本文件（uni 条件解析），调用方以 #ifdef APP-HARMONY 兜底为 no-op。
+ *
+ * 已验证环境：uni-app（vue3）+ app-harmony 本地打包 + ArkTS（API 12）真机通过。
+ */
+import { CloseHarmonySplash, ResetHarmonySplashGuard } from '../interface.uts'
+
+/** 与遮罩页约定的关闭信号键位 */
+const CLOSE_KEY = 'harmonySplashClose'
+
+/** 一次性守卫：本进程只发一次撤除信号 */
+let closed = false
+
+/**
+ * 通知原生撤掉启动遮罩（首屏就绪时调用）。
+ * delayMs 用于覆盖首页图片/组件上屏窗口；多次调用只生效一次。
+ */
+export const closeHarmonySplash: CloseHarmonySplash = function (delayMs?: number): void {
+  const delay: number = (delayMs == null) ? 0 : delayMs!
+  const send = (): void => {
+    if (closed) {
+      return
+    }
+    closed = true
+    AppStorage.setOrCreate(CLOSE_KEY, 1)
+    console.info('harmony-splash-mask close signal sent')
+  }
+  if (delay > 0) {
+    setTimeout(send, delay)
+  } else {
+    send()
+  }
+}
+
+/** 重置一次性守卫（特殊复用/调试场景）。 */
+export const resetHarmonySplashGuard: ResetHarmonySplashGuard = function (): void {
+  closed = false
+}

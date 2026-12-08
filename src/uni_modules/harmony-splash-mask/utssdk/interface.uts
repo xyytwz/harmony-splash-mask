@@ -1,0 +1,16 @@
+/**
+ * harmony-splash-mask 跨平台接口声明
+ *
+ * 建遮罩（createSubWindow）依赖 WindowStage、且必须早于 uni runtime，UTS 层拿不到该时机，
+ * 故"打开遮罩"由 native-integration 的 EntryAbility + SplashManager 在原生侧完成。
+ * 本接口只暴露前端可跨端安全调用的"关闭信号"能力。
+ */
+
+/**
+ * 通知原生撤掉启动遮罩（首屏就绪时调用）。
+ * @param delayMs 可选延时（ms），用于覆盖首页图片/组件上屏窗口，避免撤早露白。多次调用只生效一次。
+ */
+export type CloseHarmonySplash = (delayMs?: number) => void
+
+/** 重置一次性守卫（仅特殊复用/调试场景）。 */
+export type ResetHarmonySplashGuard = () => void

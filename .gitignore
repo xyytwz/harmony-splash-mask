@@ -1,0 +1,13 @@
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+.qoder/
+.DS_Store
+release/
+
+# internal dev-only scaffolding (native workspace copies), not part of the demo
+harmony-native/
+uni-frontend/
+harmony-configs/
+package-lock.json

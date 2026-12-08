@@ -1,6 +1,6 @@
 {
   "id": "harmony-splash-mask",
-  "displayName": "鸿蒙启动页（原生整图无缝·冷启动零白屏·uni-app HarmonyOS NEXT）",
+  "displayName": "uni-app鸿蒙启动页·冷启动零白屏·原生整图无缝",
   "version": "1.0.0",
   "description": "uni-app 鸿蒙（HarmonyOS NEXT）启动页插件：配置一张启动图或一套渐变+logo+文案，插件用原生 ArkUI 全屏子窗口渲染启动页，并无缝衔接「系统门帘 → 原生启动页 → App 首屏」，顺带彻底治理冷启动多段白屏/闪动。整图模式（默认）与系统门帘共用同一 startIcon、按原图像素尺寸居中不缩放，逐像素重合、零跳动；组合模式为渐变背景 + 顶部图标 + 底部文案，背景层 expandSafeArea 铺满整物理屏、内容层自动避开刘海/导航条、图标固定 vp 不拉伸，跨任意宽高比不变形。首屏就绪后信号驱动淡出销毁，支持最短展示时长与超时兜底。模式/配色/文案/图标尺寸与资源/淡出/兜底时长全部参数化，换图换主题无需改代码。closeHarmonySplash 由 UTS 暴露（调用处以 #ifdef APP-HARMONY 隔离）；建窗时机敏感，随插件提供 native-integration 的 EntryAbility 接入示例。",
   "keywords": [
